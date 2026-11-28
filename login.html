@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Aegis Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='3') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='resources.css', v='2') }}">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <a class="brand" href="/login"><span class="brand-icon">✚</span><span>AEGIS<small>COMMAND</small></span></a>
+    <section class="login-card"><div class="overline">SECURE DISPATCH ACCESS</div><h1>Welcome back</h1><p>Sign in to plan emergency response routes.</p>
+      {% if error %}<div class="login-error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post" action="{{ url_for('login') }}"><label for="username">DISPATCHER USERNAME</label><input id="username" name="username" autocomplete="username" required autofocus><label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" required><button class="new-btn" type="submit">Sign in to command center <span>↗</span></button></form>
+      <div class="demo-login"><b>Local demo sign-in</b><span>Username: dispatcher</span><span>Password: rescue123</span><small>Set DISPATCH_USERNAME, DISPATCH_PASSWORD and FLASK_SECRET_KEY before deployment.</small></div>
+    </section><footer>AEGIS COMMAND · EMERGENCY RESPONSE PLANNER</footer>
+  </main>
+</body>
+</html>
