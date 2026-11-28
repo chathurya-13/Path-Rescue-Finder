@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>{% block title %}Path Rescue Finder{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{{ page }}">
+<header class="app-header">
+  <a class="brand" href="/"><span class="brand-symbol">✚</span><span>PATH <b>RESCUE</b><small>FINDER</small></span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="{{ 'active' if page=='home' else '' }}" href="/">Overview</a>
+    <a class="{{ 'active' if page=='journey' else '' }}" href="/journey">Plan journey</a>
+    <a class="{{ 'active' if page=='roads' else '' }}" href="/roads">Road alerts</a>
+    <a class="{{ 'active' if page=='hospitals' else '' }}" href="/hospitals">Hospitals</a>
+    <a class="{{ 'active' if page=='cabs' else '' }}" href="/cabs">Cabs</a>
+    <a class="{{ 'active' if page=='safety' else '' }}" href="/safety">Women's safety</a>
+    <a class="{{ 'active' if page=='weather' else '' }}" href="/weather">Weather</a>
+    <a class="{{ 'active' if page=='analytics' else '' }}" href="/analytics">Insights</a>
+  </nav>
+  <a class="authority-link" href="/login">Authority portal ↗</a>
+</header>
+<main class="page-shell">{% block content %}{% endblock %}</main>
+<footer class="app-footer"><span class="brand-mini">✚ PATH RESCUE FINDER</span><span>Student project prototype · Verify critical travel information with official sources.</span><a href="/classic">Classic view</a></footer>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='dashboards.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>
